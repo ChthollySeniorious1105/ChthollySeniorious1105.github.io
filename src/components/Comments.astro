@@ -1,0 +1,24 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+}
+
+const { slug, title } = Astro.props;
+---
+
+<section
+  class="comments-section"
+  id="comments-root"
+  data-slug={slug}
+  data-title={title}
+  aria-label="评论区"
+>
+  <div class="comments-empty">正在加载评论…</div>
+</section>
+
+<script>
+  import { initCommentsSection } from '../scripts/comments-client';
+
+  document.addEventListener('astro:page-load', initCommentsSection);
+</script>

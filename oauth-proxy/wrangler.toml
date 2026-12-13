@@ -1,0 +1,3 @@
+name = "chtholly-blog-oauth"
+main = "cloudflare-worker.js"
+compatibility_date = "2025-12-01"

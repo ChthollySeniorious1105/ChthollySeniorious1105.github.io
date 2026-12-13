@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleEnhance from '../../components/ArticleEnhance.astro';
+import Comments from '../../components/Comments.astro';
 import { formatChineseDate, getPublishedPosts, type NormalizedPost } from '../../utils/posts';
 
 export async function getStaticPaths() {
@@ -85,6 +86,8 @@ const hasToc = tocHeadings.length > 0;
         <div class="prose">
           <Content />
         </div>
+
+        <Comments slug={post.slug} title={post.title} />
 
         <footer class="article-footer">
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
