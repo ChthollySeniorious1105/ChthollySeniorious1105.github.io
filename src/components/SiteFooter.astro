@@ -4,7 +4,7 @@ import { SITE } from '../config/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" transition:name="site-footer" transition:animate="none">
   <div class="container footer-inner">
     <div>© {year} {SITE.author}</div>
     <div class="footer-links">

@@ -53,13 +53,8 @@
     tags: string[];
   }
 
-  const modal = document.getElementById('search-modal');
-  const input = document.getElementById('search-input') as HTMLInputElement | null;
-  const resultsEl = document.getElementById('search-results');
-  const openBtn = document.getElementById('open-search-btn');
-  const closeBtn = document.getElementById('close-search-btn');
-
   let indexCache: SearchItem[] | null = null;
+  let globalShortcutBound = false;
 
   async function ensureIndex(): Promise<SearchItem[]> {
     if (indexCache) return indexCache;
@@ -81,7 +76,7 @@
       .replace(/"/g, '&quot;');
   }
 
-  function renderResults(items: SearchItem[], query: string) {
+  function renderResults(resultsEl: HTMLElement | null, items: SearchItem[], query: string) {
     if (!resultsEl) return;
     if (items.length === 0) {
       resultsEl.innerHTML = query
@@ -108,20 +103,24 @@
   }
 
   async function runSearch() {
+    const input = document.getElementById('search-input') as HTMLInputElement | null;
+    const resultsEl = document.getElementById('search-results');
     const data = await ensureIndex();
     const q = (input?.value ?? '').trim().toLowerCase();
     if (!q) {
-      renderResults(data, '');
+      renderResults(resultsEl, data, '');
       return;
     }
     const matched = data.filter((item) => {
       const hay = `${item.title} ${item.description} ${item.tags.join(' ')}`.toLowerCase();
       return hay.includes(q);
     });
-    renderResults(matched, q);
+    renderResults(resultsEl, matched, q);
   }
 
   function openModal() {
+    const modal = document.getElementById('search-modal');
+    const input = document.getElementById('search-input') as HTMLInputElement | null;
     modal?.classList.add('is-open');
     document.body.style.overflow = 'hidden';
     runSearch();
@@ -129,24 +128,54 @@
   }
 
   function closeModal() {
+    const modal = document.getElementById('search-modal');
     modal?.classList.remove('is-open');
     document.body.style.overflow = '';
   }
 
-  openBtn?.addEventListener('click', openModal);
-  closeBtn?.addEventListener('click', closeModal);
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-  input?.addEventListener('input', runSearch);
+  function initSearch() {
+    const modal = document.getElementById('search-modal');
+    const input = document.getElementById('search-input') as HTMLInputElement | null;
+    const openBtn = document.getElementById('open-search-btn');
+    const closeBtn = document.getElementById('close-search-btn');
 
-  window.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (modal?.classList.contains('is-open')) closeModal();
-      else openModal();
-    } else if (e.key === 'Escape' && modal?.classList.contains('is-open')) {
-      closeModal();
+    if (openBtn && !openBtn.dataset.searchBound) {
+      openBtn.dataset.searchBound = '1';
+      openBtn.addEventListener('click', openModal);
     }
-  });
+
+    if (closeBtn && !closeBtn.dataset.searchBound) {
+      closeBtn.dataset.searchBound = '1';
+      closeBtn.addEventListener('click', closeModal);
+    }
+
+    if (modal && !modal.dataset.searchBound) {
+      modal.dataset.searchBound = '1';
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    if (input && !input.dataset.searchBound) {
+      input.dataset.searchBound = '1';
+      input.addEventListener('input', runSearch);
+    }
+
+    if (!globalShortcutBound) {
+      globalShortcutBound = true;
+      window.addEventListener('keydown', (e) => {
+        const currentModal = document.getElementById('search-modal');
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (currentModal?.classList.contains('is-open')) closeModal();
+          else openModal();
+        } else if (e.key === 'Escape' && currentModal?.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+      document.addEventListener('astro:before-preparation', closeModal);
+    }
+  }
+
+  document.addEventListener('astro:page-load', initSearch);
 </script>

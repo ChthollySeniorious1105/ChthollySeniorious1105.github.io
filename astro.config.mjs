@@ -8,6 +8,10 @@ export default defineConfig({
   site: 'https://chthollyseniorious1105.github.io',
   output: 'static',
   trailingSlash: 'ignore',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   markdown: {
     remarkPlugins: [remarkGfm],
     remarkRehype: {

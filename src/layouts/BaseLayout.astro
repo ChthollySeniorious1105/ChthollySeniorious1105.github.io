@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import '../styles/prose.css';
 import { SITE } from '../config/site';
@@ -49,25 +50,37 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.siteUrl).toString();
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE.title} />
 
-    <!-- Prevent theme/font flash before first paint -->
+    <ClientRouter />
+
+    <!-- Prevent theme/font flash on initial load and across ClientRouter swaps -->
     <script is:inline>
       (function () {
-        try {
-          var savedTheme = localStorage.getItem('site-theme');
-          var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
-          document.documentElement.setAttribute('data-theme', theme);
+        function applyPrefs(doc) {
+          try {
+            var root = doc.documentElement;
+            var savedTheme = localStorage.getItem('site-theme');
+            root.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
 
-          var savedFont = localStorage.getItem('site-font');
-          var font = savedFont === 'sans' || savedFont === 'serif' ? savedFont : 'serif';
-          document.documentElement.setAttribute('data-font', font);
-        } catch (e) {}
+            var savedFont = localStorage.getItem('site-font');
+            root.setAttribute('data-font', savedFont === 'sans' ? 'sans' : 'serif');
+          } catch (e) {}
+        }
+
+        applyPrefs(document);
+
+        if (!window.__sitePrefsBound) {
+          window.__sitePrefsBound = true;
+          document.addEventListener('astro:before-swap', function (ev) {
+            applyPrefs(ev.newDocument);
+          });
+        }
       })();
     </script>
   </head>
   <body>
     {
       showProgress && (
-        <div class="reading-progress" aria-hidden="true">
+        <div class="reading-progress" aria-hidden="true" transition:animate="none">
           <div class="reading-progress-bar" id="reading-progress-bar" />
         </div>
       )
@@ -75,7 +88,7 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.siteUrl).toString();
 
     <SiteHeader />
 
-    <main>
+    <main transition:name="page-main">
       <slot />
     </main>
 
