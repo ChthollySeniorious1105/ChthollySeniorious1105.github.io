@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getPublishedPosts, groupPostsByYear } from '../utils/posts';
+
+const posts = await getPublishedPosts();
+const grouped = groupPostsByYear(posts);
+---
+
+<BaseLayout title="归档" description="按年份整理的文章归档。">
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <h1 class="hero-title">归档</h1>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      {
+        grouped.length > 0 ? (
+          <div class="archive-years">
+            {grouped.map((group) => (
+              <div class="archive-year-block">
+                <h2 class="archive-year-title">
+                  {group.year}
+                  <span class="section-count" style="margin-left: 10px;">{group.posts.length} 篇</span>
+                </h2>
+                <div class="essay-list">
+                  {group.posts.map((post) => (
+                    <a href={`/posts/${post.slug}`} class="archive-row">
+                      <time class="essay-card-date" datetime={post.pubDate.toISOString()}>
+                        {formatDate(post.pubDate)}
+                      </time>
+                      <span class="archive-row-title">{post.title}</span>
+                      <span class="archive-row-words">{post.wordCount.toLocaleString('zh-CN')} 字</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-line">暂无归档。</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .archive-years {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+
+  .archive-year-title {
+    margin: 0 0 14px;
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .archive-row {
+    display: grid;
+    grid-template-columns: 112px 1fr auto;
+    align-items: baseline;
+    gap: 12px 20px;
+    padding: 15px 12px;
+    margin-inline: -12px;
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease;
+  }
+
+  .archive-row:hover {
+    background: var(--bg-subtle);
+  }
+
+  .archive-row-title {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .archive-row:hover .archive-row-title {
+    color: var(--accent-hover);
+  }
+
+  .archive-row-words {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .archive-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

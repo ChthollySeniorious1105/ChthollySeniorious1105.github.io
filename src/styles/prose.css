@@ -1,0 +1,575 @@
+/* ==========================================================================
+   Editorial Prose Typography & Blue Clickable Hyperlinks
+   ========================================================================== */
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--reading-width));
+  justify-content: center;
+  gap: 48px;
+  padding: 48px 0 84px;
+}
+
+@media (min-width: 1160px) {
+  .article-layout.has-toc {
+    grid-template-columns: minmax(0, var(--reading-width)) 220px;
+    justify-content: space-between;
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+}
+
+.article-header {
+  padding-bottom: 28px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid var(--border);
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.article-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.article-subtitle {
+  margin: 14px 0 0;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.article-meta {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.article-meta-dot::before {
+  content: '·';
+  margin-right: 18px;
+  color: var(--border-strong);
+}
+
+/* Mobile inline collapsible TOC */
+.toc-mobile {
+  display: block;
+  margin-bottom: 28px;
+  background: var(--bg-surface-warm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toc-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-desktop {
+  display: none;
+}
+
+@media (min-width: 1160px) {
+  .toc-mobile {
+    display: none;
+  }
+
+  .toc-desktop {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-height) + 32px);
+    align-self: start;
+    max-height: calc(100vh - var(--header-height) - 64px);
+    overflow-y: auto;
+    padding-left: 18px;
+    border-left: 1px solid var(--border);
+  }
+}
+
+.toc-heading {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toc-mobile .toc-list {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.toc-link {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.toc-link:hover,
+.toc-link.is-active {
+  color: var(--accent-hover);
+}
+
+.toc-link.depth-3 {
+  padding-left: 12px;
+  font-size: 0.79rem;
+}
+
+/* ==========================================================================
+   Prose Body — Optimized for Chinese & Mixed-Language Long-Form Essays
+   ========================================================================== */
+
+.prose {
+  font-family: var(--font-body);
+  font-size: 1.07rem;
+  line-height: 1.92;
+  color: var(--text);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.prose > *:first-child {
+  margin-top: 0;
+}
+
+.prose p {
+  margin: 1.25em 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+  position: relative;
+}
+
+.prose h1 {
+  font-size: 1.85rem;
+  margin: 2.1em 0 0.8em;
+}
+
+.prose h2 {
+  font-size: 1.48rem;
+  margin: 2.2em 0 0.75em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+  margin: 1.75em 0 0.6em;
+}
+
+.prose h4 {
+  font-size: 1.05rem;
+  margin: 1.5em 0 0.5em;
+}
+
+.prose .heading-anchor {
+  margin-left: 0.42em;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.78em;
+  color: var(--text-muted);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.prose .heading-anchor::before {
+  content: '#';
+}
+
+.prose h1:hover .heading-anchor,
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose .heading-anchor:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   ARTICLE HYPERLINKS — Unmistakable Blue Highlighted Clickable Links
+   ("把文章中的字标蓝然后点击超链接到其他地方")
+   ========================================================================== */
+
+.prose a:not(.heading-anchor) {
+  color: var(--link-blue);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--link-blue-underline);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.24em;
+  border-radius: 5px;
+  padding: 0.03em 0.18em;
+  margin: 0 -0.1em;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+.prose a:not(.heading-anchor):visited {
+  color: var(--link-blue-visited);
+}
+
+.prose a:not(.heading-anchor):hover {
+  color: var(--link-blue-hover);
+  background-color: var(--link-blue-bg);
+  text-decoration-color: var(--link-blue-hover);
+}
+
+.prose a:not(.heading-anchor):active {
+  background-color: var(--link-blue-border);
+}
+
+/* Subtle external jump indicator for http(s) hyperlinks */
+.prose a.md-link-external::after {
+  content: '↗';
+  display: inline-block;
+  margin-left: 0.16em;
+  font-family: var(--font-sans);
+  font-size: 0.74em;
+  line-height: 1;
+  vertical-align: 0.12em;
+  opacity: 0.78;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.prose a.md-link-external:hover::after {
+  opacity: 1;
+  transform: translate(1.5px, -1.5px);
+}
+
+/* Keep links unmistakably blue inside bold, italic, quotes & inline code */
+.prose strong a:not(.heading-anchor),
+.prose em a:not(.heading-anchor),
+.prose blockquote a:not(.heading-anchor) {
+  color: var(--link-blue);
+}
+
+.prose a:not(.heading-anchor) code {
+  color: var(--link-blue);
+  background: var(--link-blue-bg);
+  border-color: var(--link-blue-border);
+}
+
+/* ==========================================================================
+   Blockquotes, Lists, Dividers, Tables, Images, Footnotes
+   ========================================================================== */
+
+.prose strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose del {
+  color: var(--text-muted);
+  text-decoration-color: var(--text-muted);
+}
+
+.prose blockquote {
+  margin: 1.65em 0;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-surface-warm);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--text-secondary);
+}
+
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose ul,
+.prose ol {
+  margin: 1.2em 0;
+  padding-left: 1.6em;
+}
+
+.prose li {
+  margin: 0.45em 0;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.3em;
+}
+
+.prose input[type='checkbox'] {
+  accent-color: var(--accent);
+  margin-right: 0.55em;
+  transform: translateY(1px);
+}
+
+.prose hr {
+  border: 0;
+  height: 1px;
+  margin: 2.6em auto;
+  width: 60%;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+/* Inline Code */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.14em 0.42em;
+  border-radius: 6px;
+  background: var(--bg-code-inline);
+  border: 1px solid var(--border);
+  color: var(--text);
+  word-break: break-word;
+}
+
+/* Code Blocks (Shiki dual light/dark theme + Claude warm frame) */
+.prose .code-block-wrap {
+  position: relative;
+  margin: 1.65em 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-code);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.prose .code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.prose .code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.prose .code-copy-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.prose pre.astro-code {
+  margin: 0 !important;
+  padding: 16px 18px !important;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.68;
+  background: var(--bg-code) !important;
+  border: none;
+}
+
+.prose pre.astro-code code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+html[data-theme='dark'] .prose .astro-code,
+html[data-theme='dark'] .prose .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+
+/* Tables */
+.prose .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.65em 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.prose th,
+.prose td {
+  padding: 11px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose thead th {
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.prose tbody tr:hover {
+  background: var(--bg-surface-warm);
+}
+
+/* Images */
+.prose img {
+  margin: 1.8em auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Footnotes */
+.prose .footnotes {
+  margin-top: 3em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.prose .footnotes h2 {
+  font-size: 0.95rem;
+  border-bottom: none;
+  margin: 0 0 0.7em;
+  color: var(--text-muted);
+}
+
+/* Article Footer Prev/Next */
+.article-footer {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.article-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.article-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.article-nav-card:hover {
+  border-color: var(--accent-border);
+  background: var(--bg-surface-warm);
+}
+
+.article-nav-card--next {
+  text-align: right;
+}
+
+.article-nav-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.article-nav-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .article-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .article-nav-card--next {
+    text-align: left;
+  }
+}

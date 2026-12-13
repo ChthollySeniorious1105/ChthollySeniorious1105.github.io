@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { formatDate, getPublishedPosts } from '../utils/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout description={SITE.description}>
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <h1 class="hero-title">{SITE.title}</h1>
+      <p class="hero-subtitle">{SITE.description}</p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      {
+        posts.length > 0 ? (
+          <div class="essay-list">
+            {posts.map((post) => (
+              <article class="essay-card">
+                <time class="essay-card-date" datetime={post.pubDate.toISOString()}>
+                  {formatDate(post.pubDate)}
+                </time>
+                <div class="essay-card-body">
+                  <div class="essay-card-title-row">
+                    <a href={`/posts/${post.slug}`} class="essay-card-title">
+                      {post.title}
+                    </a>
+                    {post.pinned && <span class="pin-badge">置顶</span>}
+                  </div>
+                  {post.description && <p class="essay-card-desc">{post.description}</p>}
+                  <div class="essay-card-footer">
+                    <span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
+                    <span>·</span>
+                    <span>约 {post.readingMinutes} 分钟</span>
+                    {post.tags.length > 0 && (
+                      <>
+                        <span>·</span>
+                        {post.tags.map((tag) => (
+                          <a href={`/tags/${encodeURIComponent(tag)}`} class="tag-pill">
+                            #{tag}
+                          </a>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-line">暂无文章。</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,91 @@
+<script>
+  // 1. Reading progress bar
+  const progressBar = document.getElementById('reading-progress-bar');
+  if (progressBar) {
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - doc.clientHeight;
+      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // 2. Enhance Markdown code blocks with Claude-styled language bar + Copy button
+  document.querySelectorAll<HTMLPreElement>('.prose pre.astro-code').forEach((pre) => {
+    if (pre.parentElement?.classList.contains('code-block-wrap')) return;
+    const lang = pre.getAttribute('data-language') || 'text';
+    const wrap = document.createElement('div');
+    wrap.className = 'code-block-wrap';
+
+    const header = document.createElement('div');
+    header.className = 'code-block-header';
+
+    const label = document.createElement('span');
+    label.textContent = lang;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy-btn';
+    btn.textContent = '复制代码';
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = '已复制';
+        setTimeout(() => {
+          btn.textContent = '复制代码';
+        }, 1600);
+      } catch {
+        btn.textContent = '复制失败';
+        setTimeout(() => {
+          btn.textContent = '复制代码';
+        }, 1600);
+      }
+    });
+
+    header.append(label, btn);
+    pre.parentNode?.insertBefore(wrap, pre);
+    wrap.append(header, pre);
+  });
+
+  // 3. Wrap Markdown tables for clean horizontal scrolling on narrow viewports
+  document.querySelectorAll<HTMLTableElement>('.prose table').forEach((table) => {
+    if (table.parentElement?.classList.contains('table-scroll')) return;
+    const scroller = document.createElement('div');
+    scroller.className = 'table-scroll';
+    table.parentNode?.insertBefore(scroller, table);
+    scroller.appendChild(table);
+  });
+
+  // 4. Active TOC highlight on scroll
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-desktop .toc-link'));
+  if (tocLinks.length > 0) {
+    const targets = tocLinks
+      .map((a) => {
+        const id = decodeURIComponent(a.getAttribute('href')?.slice(1) ?? '');
+        return { link: a, el: id ? document.getElementById(id) : null };
+      })
+      .filter((item): item is { link: HTMLAnchorElement; el: HTMLElement } => Boolean(item.el));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          const id = visible[0].target.id;
+          tocLinks.forEach((link) => {
+            const match = decodeURIComponent(link.getAttribute('href')?.slice(1) ?? '') === id;
+            link.classList.toggle('is-active', match);
+          });
+        }
+      },
+      { rootMargin: '-84px 0px -65% 0px', threshold: 0 }
+    );
+
+    targets.forEach((t) => observer.observe(t.el));
+  }
+</script>

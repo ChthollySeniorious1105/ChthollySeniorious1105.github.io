@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.author}。`}>
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <h1 class="hero-title">关于</h1>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="reading-container prose" style="margin-left: 0;">
+        <p>{SITE.author} 的个人站点，用来记录日常写下的文章。</p>
+        <ul>
+          <li>
+            GitHub：
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" class="md-link md-link-external">
+              {SITE.author}
+            </a>
+          </li>
+          <li>
+            订阅：
+            <a href="/rss.xml" class="md-link md-link-internal">RSS</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

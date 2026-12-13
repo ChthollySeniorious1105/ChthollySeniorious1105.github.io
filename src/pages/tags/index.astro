@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllTags, getPublishedPosts } from '../../utils/posts';
+
+const posts = await getPublishedPosts();
+const tags = getAllTags(posts);
+---
+
+<BaseLayout title="标签" description="文章标签。">
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <h1 class="hero-title">标签</h1>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      {
+        tags.length > 0 ? (
+          <div class="tag-cloud">
+            {tags.map((tag) => (
+              <a href={`/tags/${encodeURIComponent(tag.name)}`} class="tag-card">
+                <span class="tag-card-name">#{tag.name}</span>
+                <span class="tag-card-count">{tag.count}</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-line">暂无标签。</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tag-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .tag-card:hover {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .tag-card-name {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .tag-card-count {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+  }
+</style>

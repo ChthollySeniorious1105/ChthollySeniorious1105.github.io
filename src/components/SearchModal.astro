@@ -1,0 +1,152 @@
+<div
+  class="search-modal"
+  id="search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="search-dialog-label"
+>
+  <div class="search-dialog">
+    <div class="search-input-wrap">
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        style="color: var(--text-muted); flex-shrink: 0;"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <label id="search-dialog-label" class="sr-only" for="search-input">搜索文章</label>
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="搜索标题、正文或标签…"
+        autocomplete="off"
+      />
+      <button type="button" class="kbd-hint" id="close-search-btn" aria-label="关闭搜索">ESC</button>
+    </div>
+
+    <div class="search-results" id="search-results">
+      <div class="search-empty">暂无文章</div>
+    </div>
+
+    <div class="search-footer">
+      <span><kbd class="kbd-hint">⌘K</kbd> / <kbd class="kbd-hint">Ctrl+K</kbd></span>
+      <span><kbd class="kbd-hint">ESC</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface SearchItem {
+    title: string;
+    url: string;
+    description: string;
+    date?: string;
+    tags: string[];
+  }
+
+  const modal = document.getElementById('search-modal');
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('search-results');
+  const openBtn = document.getElementById('open-search-btn');
+  const closeBtn = document.getElementById('close-search-btn');
+
+  let indexCache: SearchItem[] | null = null;
+
+  async function ensureIndex(): Promise<SearchItem[]> {
+    if (indexCache) return indexCache;
+    try {
+      const res = await fetch('/search-index.json');
+      if (!res.ok) return [];
+      indexCache = (await res.json()) as SearchItem[];
+      return indexCache;
+    } catch {
+      return [];
+    }
+  }
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderResults(items: SearchItem[], query: string) {
+    if (!resultsEl) return;
+    if (items.length === 0) {
+      resultsEl.innerHTML = query
+        ? `<div class="search-empty">未找到「${escapeHtml(query)}」</div>`
+        : `<div class="search-empty">暂无文章</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = items
+      .slice(0, 12)
+      .map((item) => {
+        const metaParts = [
+          item.date || '',
+          item.tags.length > 0 ? item.tags.map((t) => `#${t}`).join(' ') : '',
+        ].filter(Boolean);
+        return `
+          <a class="search-item" href="${escapeHtml(item.url)}">
+            <div class="search-item-title">${escapeHtml(item.title)}</div>
+            <div class="search-item-meta">${escapeHtml(metaParts.join(' · ') || item.description)}</div>
+          </a>
+        `;
+      })
+      .join('');
+  }
+
+  async function runSearch() {
+    const data = await ensureIndex();
+    const q = (input?.value ?? '').trim().toLowerCase();
+    if (!q) {
+      renderResults(data, '');
+      return;
+    }
+    const matched = data.filter((item) => {
+      const hay = `${item.title} ${item.description} ${item.tags.join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+    renderResults(matched, q);
+  }
+
+  function openModal() {
+    modal?.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    runSearch();
+    setTimeout(() => input?.focus(), 20);
+  }
+
+  function closeModal() {
+    modal?.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  openBtn?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  input?.addEventListener('input', runSearch);
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal?.classList.contains('is-open')) closeModal();
+      else openModal();
+    } else if (e.key === 'Escape' && modal?.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+</script>

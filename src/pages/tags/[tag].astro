@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getAllTags, getPublishedPosts, type NormalizedPost } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const tags = getAllTags(posts);
+  return tags.map((tag) => ({
+    params: { tag: tag.name },
+    props: {
+      tagName: tag.name,
+      posts: posts.filter((p) => p.tags.includes(tag.name)),
+    },
+  }));
+}
+
+interface Props {
+  tagName: string;
+  posts: NormalizedPost[];
+}
+
+const { tagName, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tagName}`} description={`标签「${tagName}」下的全部雅文。`}>
+  <section class="page-hero page-hero--compact">
+    <div class="container">
+      <div class="eyebrow">Topic</div>
+      <h1 class="hero-title">#{tagName}</h1>
+      <p class="hero-subtitle">该标签下共收录 {posts.length} 篇雅文。</p>
+      <div class="hero-meta-row">
+        <a href="/tags" class="inline-blue-demo">← 返回全部标签</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="essay-list">
+        {
+          posts.map((post) => (
+            <article class="essay-card">
+              <time class="essay-card-date" datetime={post.pubDate.toISOString()}>
+                {formatDate(post.pubDate)}
+              </time>
+              <div class="essay-card-body">
+                <a href={`/posts/${post.slug}`} class="essay-card-title">
+                  {post.title}
+                </a>
+                {post.description && <p class="essay-card-desc">{post.description}</p>}
+                <div class="essay-card-footer">
+                  <span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
+                  <span>·</span>
+                  <span>约 {post.readingMinutes} 分钟</span>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

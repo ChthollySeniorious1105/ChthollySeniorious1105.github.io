@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import '../styles/prose.css';
+import { SITE } from '../config/site';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SearchModal from '../components/SearchModal.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showProgress?: boolean;
+  type?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = SITE.description,
+  showProgress = false,
+  type = 'website',
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.siteUrl).toString();
+---
+
+<!doctype html>
+<html lang={SITE.locale} data-theme="light" data-font="serif">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.title} RSS`}
+      href="/rss.xml"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.title} />
+
+    <!-- Prevent theme/font flash before first paint -->
+    <script is:inline>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('site-theme');
+          var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+
+          var savedFont = localStorage.getItem('site-font');
+          var font = savedFont === 'sans' || savedFont === 'serif' ? savedFont : 'serif';
+          document.documentElement.setAttribute('data-font', font);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    {
+      showProgress && (
+        <div class="reading-progress" aria-hidden="true">
+          <div class="reading-progress-bar" id="reading-progress-bar" />
+        </div>
+      )
+    }
+
+    <SiteHeader />
+
+    <main>
+      <slot />
+    </main>
+
+    <SiteFooter />
+    <SearchModal />
+  </body>
+</html>

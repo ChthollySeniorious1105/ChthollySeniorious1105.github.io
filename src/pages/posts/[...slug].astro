@@ -1,0 +1,138 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleEnhance from '../../components/ArticleEnhance.astro';
+import { formatChineseDate, getPublishedPosts, type NormalizedPost } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      prevPost: posts[index + 1] ?? null,
+      nextPost: posts[index - 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  post: NormalizedPost;
+  prevPost: NormalizedPost | null;
+  nextPost: NormalizedPost | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post.entry);
+const tocHeadings = headings.filter(
+  (h) => h.depth >= 2 && h.depth <= 3 && h.slug !== 'footnote-label'
+);
+const hasToc = tocHeadings.length > 0;
+---
+
+<BaseLayout title={post.title} description={post.description} showProgress={true} type="article">
+  <div class="container">
+    <div class:list={['article-layout', { 'has-toc': hasToc }]}>
+      <article>
+        <header class="article-header">
+          {
+            post.tags.length > 0 && (
+              <div class="article-tags">
+                {post.tags.map((tag) => (
+                  <a href={`/tags/${encodeURIComponent(tag)}`} class="tag-pill">
+                    #{tag}
+                  </a>
+                ))}
+              </div>
+            )
+          }
+
+          <h1 class="article-title">{post.title}</h1>
+          {post.subtitle && <p class="article-subtitle">{post.subtitle}</p>}
+
+          <div class="article-meta">
+            <time datetime={post.pubDate.toISOString()}>{formatChineseDate(post.pubDate)}</time>
+            {
+              post.updatedDate && (
+                <span class="article-meta-dot">更新于 {formatChineseDate(post.updatedDate)}</span>
+              )
+            }
+            <span class="article-meta-dot">{post.wordCount.toLocaleString('zh-CN')} 字</span>
+            <span class="article-meta-dot">约 {post.readingMinutes} 分钟</span>
+          </div>
+        </header>
+
+        {
+          hasToc && (
+            <details class="toc-mobile">
+              <summary>
+                <span>文章目录</span>
+                <span style="color: var(--text-muted); font-weight: 400; font-size: 0.78rem;">展开 / 收起</span>
+              </summary>
+              <ul class="toc-list">
+                {tocHeadings.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`} class:list={['toc-link', `depth-${h.depth}`]}>
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        }
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <footer class="article-footer">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <a href="/" class="btn btn-secondary">← 返回列表</a>
+            <a href="/archive" class="btn btn-ghost">全部归档</a>
+          </div>
+
+          {
+            (prevPost || nextPost) && (
+              <nav class="article-nav" aria-label="相邻文章">
+                {prevPost ? (
+                  <a href={`/posts/${prevPost.slug}`} class="article-nav-card">
+                    <span class="article-nav-label">← 上一篇</span>
+                    <span class="article-nav-title">{prevPost.title}</span>
+                  </a>
+                ) : (
+                  <div />
+                )}
+                {nextPost && (
+                  <a href={`/posts/${nextPost.slug}`} class="article-nav-card article-nav-card--next">
+                    <span class="article-nav-label">下一篇 →</span>
+                    <span class="article-nav-title">{nextPost.title}</span>
+                  </a>
+                )}
+              </nav>
+            )
+          }
+        </footer>
+      </article>
+
+      {
+        hasToc && (
+          <aside class="toc-desktop" aria-label="文章目录">
+            <p class="toc-heading">目录</p>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`} class:list={['toc-link', `depth-${h.depth}`]}>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+  </div>
+
+  <ArticleEnhance />
+</BaseLayout>
