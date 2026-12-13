@@ -75,6 +75,24 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.siteUrl).toString();
             applyPrefs(ev.newDocument);
           });
         }
+
+        // Forward GitHub OAuth root callback (/?code=...&state=...) back to the originating article
+        try {
+          if (location.pathname === '/' || location.pathname === '/index.html') {
+            var q = new URLSearchParams(location.search);
+            var oauthCode = q.get('code');
+            var returnTo = sessionStorage.getItem('site_gh_oauth_return');
+            if (oauthCode && returnTo && returnTo.charAt(0) === '/' && returnTo !== '/') {
+              sessionStorage.removeItem('site_gh_oauth_return');
+              var dest = new URL(returnTo, location.origin);
+              dest.searchParams.set('code', oauthCode);
+              var oauthState = q.get('state');
+              if (oauthState) dest.searchParams.set('state', oauthState);
+              dest.hash = 'comments-root';
+              location.replace(dest.toString());
+            }
+          }
+        } catch (e) {}
       })();
     </script>
   </head>
