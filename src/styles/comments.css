@@ -69,11 +69,18 @@
   font-weight: 600;
 }
 
+/* Single-request CSS Sprite for all 233 QQ emojis */
+.qq-sprite {
+  display: inline-block;
+  background-image: url('/emojis/qq-sprite.webp');
+  background-size: 1600% 1500%;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
 .reaction-chip-img {
   width: 20px;
   height: 20px;
-  object-fit: contain;
-  flex-shrink: 0;
 }
 
 .reaction-chip-uni {
@@ -521,12 +528,10 @@ html[data-theme='dark'] .composer-status.is-error {
 
 /* Inline QQ Emoji rendered inside comment text */
 .qq-emoji-inline {
-  display: inline-block;
   width: 24px;
   height: 24px;
   vertical-align: -5px;
   margin: 0 1.5px;
-  object-fit: contain;
 }
 
 .comment-reactions {
@@ -701,10 +706,9 @@ html[data-theme='dark'] .composer-status.is-error {
   transform: scale(1.1);
 }
 
-.emoji-cell img {
+.emoji-cell .qq-sprite {
   width: 28px;
   height: 28px;
-  object-fit: contain;
 }
 
 .emoji-cell-uni {

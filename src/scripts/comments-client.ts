@@ -1,5 +1,11 @@
 import { COMMENTS_CONFIG } from '../config/comments';
-import { QQ_ID_TO_NAME, QQ_NAME_TO_ID } from '../data/qq-emojis';
+import {
+  QQ_EMOJI_META,
+  QQ_NAME_TO_ID,
+  QQ_SPRITE_COLS,
+  QQ_SPRITE_ROWS,
+  QQ_SPRITE_URL,
+} from '../data/qq-emojis';
 
 interface GitHubUser {
   login: string;
@@ -71,11 +77,33 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function renderQqTag(id: string): string {
-  const name = QQ_ID_TO_NAME[id];
-  if (!name) return '';
+let spritePreloaded = false;
+function preloadSprite() {
+  if (spritePreloaded) return;
+  spritePreloaded = true;
+  const img = new Image();
+  img.src = QQ_SPRITE_URL;
+}
+
+function qqSpritePos(col: number, row: number): string {
+  const x = (col / (QQ_SPRITE_COLS - 1)) * 100;
+  const y = (row / (QQ_SPRITE_ROWS - 1)) * 100;
+  return `${x.toFixed(4)}% ${y.toFixed(4)}%`;
+}
+
+function renderQqSpriteSpan(id: string, extraClass: string, titlePrefix = ''): string {
+  const meta = QQ_EMOJI_META[id];
+  if (!meta) return '';
+  const [name, col, row] = meta;
   const safeName = escapeHtml(name);
-  return `<img class="qq-emoji-inline" src="/emojis/qq/${encodeURIComponent(id)}.webp" alt="[${safeName}]" title="${safeName}" loading="lazy" />`;
+  const pos = qqSpritePos(col, row);
+  return `<span class="qq-sprite ${extraClass}" style="background-position:${pos}" role="img" aria-label="${titlePrefix ? escapeHtml(titlePrefix) : safeName}" title="${safeName}"></span>`;
+}
+
+function renderQqTag(id: string): string {
+  const meta = QQ_EMOJI_META[id];
+  if (!meta) return '';
+  return renderQqSpriteSpan(id, 'qq-emoji-inline', `[${meta[0]}]`);
 }
 
 /**
@@ -236,9 +264,10 @@ async function ghFetch<T>(path: string, token?: string, init?: RequestInit): Pro
 function renderStickerBadgeHtml(key: string): { html: string; label: string } {
   if (key.startsWith('qq:')) {
     const id = key.slice(3);
-    const name = QQ_ID_TO_NAME[id] || `QQ#${id}`;
+    const meta = QQ_EMOJI_META[id];
+    const name = meta ? meta[0] : `QQ#${id}`;
     return {
-      html: `<img class="reaction-chip-img" src="/emojis/qq/${encodeURIComponent(id)}.webp" alt="${escapeHtml(name)}" />`,
+      html: meta ? renderQqSpriteSpan(id, 'reaction-chip-img') : escapeHtml(name),
       label: name,
     };
   }
@@ -454,7 +483,7 @@ export function initCommentsSection() {
           <div class="composer-footer">
             <div class="composer-tools">
               <button type="button" class="composer-tool-btn" data-open-emoji="insert" title="插入 QQ 表情或系统 Emoji">
-                <img src="/emojis/qq/297.webp" alt="" style="width:18px;height:18px;object-fit:contain;" />
+                ${renderQqSpriteSpan('297', 'reaction-chip-img')}
                 <span>插入表情</span>
               </button>
               ${statusText ? `<span class="composer-status ${statusIsError ? 'is-error' : ''}">${escapeHtml(statusText)}</span>` : ''}
@@ -607,7 +636,7 @@ export function initCommentsSection() {
           bodyHtml += `<p class="emoji-group-title">QQ 表情（${qqMatches.length}）</p><div class="emoji-grid">${qqMatches
             .map(
               ([id, name]) =>
-                `<button type="button" class="emoji-cell" data-pick-qq="${escapeHtml(id)}" title="${escapeHtml(name)}"><img src="/emojis/qq/${encodeURIComponent(id)}.webp" alt="${escapeHtml(name)}" loading="lazy" /></button>`
+                `<button type="button" class="emoji-cell" data-pick-qq="${escapeHtml(id)}" title="${escapeHtml(name)}">${renderQqSpriteSpan(id, '')}</button>`
             )
             .join('')}</div>`;
         }
@@ -631,7 +660,7 @@ export function initCommentsSection() {
           ${featuredItems
             .map(
               ([id, name]) =>
-                `<button type="button" class="emoji-cell" data-pick-qq="${escapeHtml(id)}" title="${escapeHtml(name)}"><img src="/emojis/qq/${encodeURIComponent(id)}.webp" alt="${escapeHtml(name)}" loading="lazy" /></button>`
+                `<button type="button" class="emoji-cell" data-pick-qq="${escapeHtml(id)}" title="${escapeHtml(name)}">${renderQqSpriteSpan(id, '')}</button>`
             )
             .join('')}
         </div>
@@ -640,7 +669,7 @@ export function initCommentsSection() {
           ${restItems
             .map(
               ([id, name]) =>
-                `<button type="button" class="emoji-cell" data-pick-qq="${escapeHtml(id)}" title="${escapeHtml(name)}"><img src="/emojis/qq/${encodeURIComponent(id)}.webp" alt="${escapeHtml(name)}" loading="lazy" /></button>`
+                `<button type="button" class="emoji-cell" data-pick-qq="${escapeHtml(id)}" title="${escapeHtml(name)}">${renderQqSpriteSpan(id, '')}</button>`
             )
             .join('')}
         </div>
@@ -743,7 +772,8 @@ export function initCommentsSection() {
     popoverEl.querySelectorAll<HTMLButtonElement>('[data-pick-qq]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.pickQq!;
-        const name = QQ_ID_TO_NAME[id] || `qq:${id}`;
+        const meta = QQ_EMOJI_META[id];
+        const name = meta ? meta[0] : `qq:${id}`;
         if (popoverMode === 'insert') {
           insertAtCursor(`[${name}]`);
         } else {
@@ -1291,6 +1321,9 @@ export function initCommentsSection() {
   activeCleanup = () => {
     cleanups.forEach((fn) => fn());
   };
+
+  // Preload single QQ sprite sheet in background so opening the picker is instant
+  preloadSprite();
 
   // Boot: handle OAuth callback first if present, then verify/load comments
   void (async () => {
