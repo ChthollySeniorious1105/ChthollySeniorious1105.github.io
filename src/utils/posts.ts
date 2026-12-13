@@ -103,17 +103,27 @@ export async function getPublishedPosts(): Promise<NormalizedPost[]> {
     });
 }
 
+const DISPLAY_TZ = 'Asia/Shanghai';
+
+function getShanghaiParts(date: Date): { y: number; m: number; d: number } {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: DISPLAY_TZ,
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+  }).formatToParts(date);
+
+  const pick = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  return { y: pick('year'), m: pick('month'), d: pick('day') };
+}
+
 export function formatDate(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  const { y, m, d } = getShanghaiParts(date);
+  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 }
 
 export function formatChineseDate(date: Date): string {
-  const y = date.getFullYear();
-  const m = date.getMonth() + 1;
-  const d = date.getDate();
+  const { y, m, d } = getShanghaiParts(date);
   return `${y} 年 ${m} 月 ${d} 日`;
 }
 
@@ -132,7 +142,7 @@ export function getAllTags(posts: NormalizedPost[]): Array<{ name: string; count
 export function groupPostsByYear(posts: NormalizedPost[]): Array<{ year: number; posts: NormalizedPost[] }> {
   const map = new Map<number, NormalizedPost[]>();
   for (const post of posts) {
-    const year = post.pubDate.getFullYear();
+    const year = getShanghaiParts(post.pubDate).y;
     const list = map.get(year) ?? [];
     list.push(post);
     map.set(year, list);

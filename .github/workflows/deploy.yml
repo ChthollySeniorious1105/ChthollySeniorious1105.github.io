@@ -32,6 +32,8 @@ jobs:
         run: npm ci
 
       - name: Build static site
+        env:
+          TZ: Asia/Shanghai
         run: npm run build
 
       - name: Configure GitHub Pages
