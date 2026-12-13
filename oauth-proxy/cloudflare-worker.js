@@ -7,13 +7,15 @@
  */
 
 const ALLOWED_ORIGINS = new Set([
+  'https://bestchtholly.com',
+  'https://www.bestchtholly.com',
   'https://chthollyseniorious1105.github.io',
   'http://localhost:4321',
   'http://127.0.0.1:4321',
 ]);
 
 function corsHeaders(origin) {
-  const allowed = origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://chthollyseniorious1105.github.io';
+  const allowed = origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://bestchtholly.com';
   return {
     'Access-Control-Allow-Origin': allowed,
     'Access-Control-Allow-Methods': 'POST, OPTIONS',

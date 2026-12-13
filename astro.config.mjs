@@ -5,7 +5,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { rehypeExternalLinks } from './src/plugins/rehype-external-links.mjs';
 
 export default defineConfig({
-  site: 'https://chthollyseniorious1105.github.io',
+  site: 'https://bestchtholly.com',
   output: 'static',
   trailingSlash: 'ignore',
   prefetch: {

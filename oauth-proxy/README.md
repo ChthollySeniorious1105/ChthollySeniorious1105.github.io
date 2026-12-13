@@ -9,8 +9,8 @@
 1. 打开 https://github.com/settings/developers → **OAuth Apps** → **New OAuth App**。
 2. 填写信息：
    - **Application name**：`ChthollySeniorious1105 Blog Comments`
-   - **Homepage URL**：`https://chthollyseniorious1105.github.io`
-   - **Authorization callback URL**：`https://chthollyseniorious1105.github.io`（GitHub 允许任意子路径回调，文章页 `/posts/...` 会自动匹配）
+   - **Homepage URL**：`https://bestchtholly.com`
+   - **Authorization callback URL**：`https://bestchtholly.com`（精确填根域名，前端登录回调会自动转发回来源文章页）
 3. 点击注册后，记下 **Client ID**，并点击 **Generate a new client secret** 记下 **Client Secret**。
 
 ## 第 2 步：部署代理（二选一，均免费）

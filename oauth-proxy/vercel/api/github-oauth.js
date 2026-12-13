@@ -7,6 +7,8 @@
  */
 
 const ALLOWED_ORIGINS = new Set([
+  'https://bestchtholly.com',
+  'https://www.bestchtholly.com',
   'https://chthollyseniorious1105.github.io',
   'http://localhost:4321',
   'http://127.0.0.1:4321',
@@ -14,7 +16,7 @@ const ALLOWED_ORIGINS = new Set([
 
 export default async function handler(req, res) {
   const origin = req.headers.origin || '';
-  const allowed = ALLOWED_ORIGINS.has(origin) ? origin : 'https://chthollyseniorious1105.github.io';
+  const allowed = ALLOWED_ORIGINS.has(origin) ? origin : 'https://bestchtholly.com';
 
   res.setHeader('Access-Control-Allow-Origin', allowed);
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
