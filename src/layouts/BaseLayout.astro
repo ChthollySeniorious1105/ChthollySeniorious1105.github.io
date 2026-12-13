@@ -38,12 +38,6 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.siteUrl).toString();
     <meta name="author" content={SITE.author} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={`${SITE.title} RSS`}
-      href="/rss.xml"
-    />
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />

@@ -45,7 +45,7 @@ export const PROFILE: SiteProfile = {
     '单卡 32 GB 炼丹撞墙后，靠近二十万行 Rust 在自家阳台搭发射台的倒霉碳基生物。昼伏夜出，这里存点随笔、毒电波游评和工程翻车录。',
   status: 'UTC+8 · 凌晨三点高发',
   facts: [
-    { label: '常用称呼', value: '珂朵莉 / 珂朵莉酱捏' },
+    { label: '常用称呼', value: '珂朵莉' },
     { label: 'GitHub ID', value: 'ChthollySeniorious1105' },
     { label: '主要折腾', value: 'Rust、体素编译、AI 代理工作流、毒电波视觉小说' },
     { label: 'QQ 群', value: '451249033' },
@@ -75,27 +75,20 @@ export const PROFILE: SiteProfile = {
     {
       label: 'GitHub',
       href: 'https://github.com/ChthollySeniorious1105',
-      note: '@ChthollySeniorious1105',
+      note: '代码仓库',
       external: true,
     },
     {
       label: '哔哩哔哩',
       href: 'https://space.bilibili.com/491814236',
-      note: '珂朵莉酱捏',
+      note: '主页动态',
       external: true,
     },
     {
       label: '爱发电',
       href: 'https://ifdian.net/a/Chtholli',
-      note: 'Chtholli',
+      note: '赞助主页',
       external: true,
-    },
-    {
-      label: 'RSS 订阅',
-      href: '/rss.xml',
-      note: '阅读器直连',
-      external: false,
-      reload: true,
     },
   ],
 };
