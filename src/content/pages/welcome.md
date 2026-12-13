@@ -16,7 +16,7 @@ updatedDate: 2026-12-14T03:22:00+08:00
 
 最早笔者死活不信邪，抱着一块 32 GB [显存](https://baike.baidu.com/item/显存)的单卡钻进 PyTorch [炼丹炉](https://baike.baidu.com/item/炼丹炉)，一口气给方块世界训了四代原生 3D 体素扩散模型（前传遗书全扔在 [MCVoxelAI](https://github.com/ChthollySeniorious1105/MCVoxelAI) 里，MIT 协议任人考古）。折腾完一圈才被现实一巴掌扇醒：宏观轮廓倒是学得有模有样，可方块世界对单格精度毫无商量余地，区区百分之二的体素噪声就能把[楼梯](https://baike.baidu.com/item/楼梯)朝向和屋脊揉成不可名状的赛博违章建筑。
 
-撞完南墙干脆掀桌重来，一脚油门切进确定性神经符号编译，最后硬生生用 Rust 攒出了近二十万行代码、51 个原生 MCP 工具、三百多项单元测试加独立双盲校验器的 [**Ouranix**](https://github.com/ChthollySeniorious1105/ouranix)。虽然目前顶着十几颗 Star，代码换星的效率约等于拎着[漏勺](https://baike.baidu.com/item/漏勺)去[撒哈拉沙漠](https://baike.baidu.com/item/撒哈拉沙漠)淘金，但好歹东西够硬、底账全在阳光下摊开，[钢筋](https://baike.baidu.com/item/钢筋)水泥摆在台面上，真拉出来横评也不虚任何人。想试跑每日稳定版或者看乐子可以直接进交流群 `1134551346`，实在闲钱烧手也有[爱发电](https://ifdian.net/a/Chtholli)收款码在墙角吃灰。
+撞完南墙干脆掀桌重来，一脚油门切进确定性神经符号编译，最后硬生生用 Rust 攒出了近二十万行代码、51 个原生 MCP 工具、三百多项单元测试加独立双盲校验器的 [**Ouranix**](https://github.com/ChthollySeniorious1105/ouranix)。虽然目前顶着十几颗 Star，代码换星的效率约等于拎着[漏勺](https://baike.baidu.com/item/漏勺)去[撒哈拉沙漠](https://baike.baidu.com/item/撒哈拉沙漠)淘金，但好歹东西够硬、底账全在阳光下摊开，[钢筋](https://baike.baidu.com/item/钢筋)水泥摆在台面上，真拉出来横评也不虚任何人。想试跑每日稳定版或者看乐子可以直接进交流群 `451249033`，实在闲钱烧手也有[爱发电](https://ifdian.net/a/Chtholli)收款码在墙角吃灰。
 
 ## 这破站主要写什么，以及几点规矩
 

@@ -48,7 +48,7 @@ export const PROFILE: SiteProfile = {
     { label: '常用称呼', value: '珂朵莉 / 珂朵莉酱捏' },
     { label: 'GitHub ID', value: 'ChthollySeniorious1105' },
     { label: '主要折腾', value: 'Rust、体素编译、AI 代理工作流、毒电波视觉小说' },
-    { label: 'Ouranix 交流群', value: 'QQ 1134551346' },
+    { label: 'QQ 群', value: '451249033' },
     { label: '活动时区', value: '肉体 UTC+8，作息常驻伦敦' },
   ],
   projects: [
