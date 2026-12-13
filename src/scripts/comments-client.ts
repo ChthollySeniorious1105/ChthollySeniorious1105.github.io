@@ -416,16 +416,9 @@ export function initCommentsSection() {
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="gh-logout-btn">退出</button>
       `
-      : `
-        ${
-          hasOAuth
-            ? '<button type="button" class="btn btn-primary btn-sm" id="gh-oauth-btn">GitHub 登录</button>'
-            : ''
-        }
-        <button type="button" class="btn ${hasOAuth ? 'btn-secondary' : 'btn-primary'} btn-sm" id="gh-token-toggle-btn">
-          ${hasOAuth ? 'Token 登录' : 'GitHub 登录'}
-        </button>
-      `;
+      : hasOAuth
+        ? '<button type="button" class="btn btn-primary btn-sm" id="gh-oauth-btn">GitHub 登录</button>'
+        : '<button type="button" class="btn btn-primary btn-sm" id="gh-token-toggle-btn">GitHub 登录</button>';
 
     const tokenDrawerHtml =
       !currentUser && tokenDrawerOpen
