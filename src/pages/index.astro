@@ -1,60 +1,244 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
-import { formatDate, getPublishedPosts } from '../utils/posts';
+import { PROFILE } from '../data/profile';
+import { formatDate, getAllTags, getPublishedPosts } from '../utils/posts';
 
 const posts = await getPublishedPosts();
+const tags = getAllTags(posts);
+const totalWords = posts.reduce((sum, post) => sum + post.wordCount, 0);
 ---
 
 <BaseLayout description={SITE.description}>
-  <section class="page-hero page-hero--compact">
-    <div class="container">
-      <h1 class="hero-title">{SITE.title}</h1>
-      <p class="hero-subtitle">{SITE.description}</p>
-    </div>
-  </section>
+  <section class="home-shell">
+    <div class="container container--wide">
+      <div class="home-grid">
+        <aside class="welcome-rail" aria-label="关于作者与站点简介">
+          <div class="welcome-rail-card">
+            <div class="rail-head">
+              {
+                PROFILE.avatar ? (
+                  <img
+                    src={PROFILE.avatar}
+                    alt={PROFILE.displayName}
+                    class="rail-avatar"
+                    width="48"
+                    height="48"
+                  />
+                ) : (
+                  <span class="rail-monogram" aria-hidden="true">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    >
+                      <line x1="12" y1="3" x2="12" y2="21"></line>
+                      <line x1="3" y1="12" x2="21" y2="12"></line>
+                      <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line>
+                      <line x1="18.4" y1="5.6" x2="5.6" y2="18.4"></line>
+                    </svg>
+                  </span>
+                )
+              }
+              <div class="rail-identity">
+                <h1 class="rail-name">{PROFILE.displayName}</h1>
+                {PROFILE.handle && <p class="rail-handle">{PROFILE.handle}</p>}
+              </div>
+            </div>
 
-  <section class="section-block">
-    <div class="container">
-      {
-        posts.length > 0 ? (
-          <div class="essay-list">
-            {posts.map((post) => (
-              <article class="essay-card">
-                <time class="essay-card-date" datetime={post.pubDate.toISOString()}>
-                  {formatDate(post.pubDate)}
-                </time>
-                <div class="essay-card-body">
-                  <div class="essay-card-title-row">
-                    <a href={`/posts/${post.slug}`} class="essay-card-title">
+            {PROFILE.tagline && <p class="rail-tagline">{PROFILE.tagline}</p>}
+
+            {
+              PROFILE.status && (
+                <div class="rail-status">
+                  <span class="rail-status-dot" aria-hidden="true" />
+                  <span>{PROFILE.status}</span>
+                </div>
+              )
+            }
+
+            {
+              PROFILE.projects.length > 0 && (
+                <>
+                  <hr class="rail-divider" />
+                  <p class="rail-section-label">在做的项目</p>
+                  <div class="rail-projects">
+                    {PROFILE.projects.map((project) => (
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rail-project-link"
+                        title={project.summary}
+                      >
+                        <span class="rail-project-name">{project.name} ↗</span>
+                        <span class="rail-project-tag">{project.tag}</span>
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )
+            }
+
+            {
+              PROFILE.links.length > 0 && (
+                <>
+                  <hr class="rail-divider" />
+                  <div class="rail-links">
+                    {PROFILE.links.map((link) => (
+                      <a
+                        href={link.href}
+                        target={link.external ? '_blank' : undefined}
+                        rel={link.external ? 'noopener noreferrer' : undefined}
+                        data-astro-reload={link.reload ? '' : undefined}
+                        class="rail-chip"
+                      >
+                        {link.label}
+                        {link.external ? ' ↗' : ''}
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )
+            }
+
+            <a href="/welcome" data-astro-prefetch="load" class="rail-welcome-cta">
+              <span>欢迎 · 关于我</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </aside>
+
+        <div class="home-feed">
+          <div class="home-feed-head">
+            <div class="home-feed-title-wrap">
+              <h2 class="home-feed-title">文章</h2>
+              <span class="home-feed-stats" id="home-feed-stats">
+                {posts.length} 篇 · {totalWords.toLocaleString('zh-CN')} 字
+              </span>
+            </div>
+            <a href="/archive" class="home-feed-more">全部归档 →</a>
+          </div>
+
+          {
+            tags.length > 0 && (
+              <div class="home-tag-bar" id="home-tag-bar" role="group" aria-label="按标签筛选文章">
+                <button
+                  type="button"
+                  class="filter-pill is-active"
+                  data-filter-tag=""
+                  aria-pressed="true"
+                >
+                  <span>全部</span>
+                  <span class="filter-pill-count">{posts.length}</span>
+                </button>
+                {tags.map((tag) => (
+                  <button
+                    type="button"
+                    class="filter-pill"
+                    data-filter-tag={tag.name}
+                    aria-pressed="false"
+                  >
+                    <span>#{tag.name}</span>
+                    <span class="filter-pill-count">{tag.count}</span>
+                  </button>
+                ))}
+              </div>
+            )
+          }
+
+          {
+            posts.length > 0 ? (
+              <div class="home-essay-list" id="home-essay-list">
+                {posts.map((post) => (
+                  <article
+                    class="home-essay-card"
+                    data-post-tags={post.tags.join('|')}
+                    data-post-words={post.wordCount}
+                  >
+                    <div class="home-card-meta">
+                      <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate)}</time>
+                      <span>·</span>
+                      <span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
+                      <span>·</span>
+                      <span>约 {post.readingMinutes} 分钟</span>
+                      {post.pinned && <span class="pin-badge">置顶</span>}
+                    </div>
+
+                    <a href={`/posts/${post.slug}`} class="home-card-title">
                       {post.title}
                     </a>
-                    {post.pinned && <span class="pin-badge">置顶</span>}
-                  </div>
-                  {post.description && <p class="essay-card-desc">{post.description}</p>}
-                  <div class="essay-card-footer">
-                    <span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
-                    <span>·</span>
-                    <span>约 {post.readingMinutes} 分钟</span>
+
+                    {post.description && <p class="home-card-desc">{post.description}</p>}
+
                     {post.tags.length > 0 && (
-                      <>
-                        <span>·</span>
+                      <div class="home-card-tags">
                         {post.tags.map((tag) => (
                           <a href={`/tags/${encodeURIComponent(tag)}`} class="tag-pill">
                             #{tag}
                           </a>
                         ))}
-                      </>
+                      </div>
                     )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p class="empty-line">暂无文章。</p>
-        )
-      }
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p class="empty-line">暂无文章。</p>
+            )
+          }
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  function initHomeTagFilter() {
+    const bar = document.getElementById('home-tag-bar');
+    const list = document.getElementById('home-essay-list');
+    const stats = document.getElementById('home-feed-stats');
+    if (!bar || !list || bar.dataset.bound === '1') return;
+    bar.dataset.bound = '1';
+
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-filter-tag]'));
+    const cards = Array.from(list.querySelectorAll<HTMLElement>('.home-essay-card'));
+
+    const applyFilter = (selectedTag: string) => {
+      let visibleCount = 0;
+      let visibleWords = 0;
+
+      for (const card of cards) {
+        const cardTags = (card.dataset.postTags ?? '').split('|').filter(Boolean);
+        const match = !selectedTag || cardTags.includes(selectedTag);
+        card.hidden = !match;
+        if (match) {
+          visibleCount += 1;
+          visibleWords += Number(card.dataset.postWords ?? 0);
+        }
+      }
+
+      for (const btn of buttons) {
+        const isActive = (btn.dataset.filterTag ?? '') === selectedTag;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      }
+
+      if (stats) {
+        stats.textContent = `${visibleCount} 篇 · ${visibleWords.toLocaleString('zh-CN')} 字`;
+      }
+    };
+
+    bar.addEventListener('click', (ev) => {
+      const target = (ev.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-filter-tag]');
+      if (!target) return;
+      applyFilter(target.dataset.filterTag ?? '');
+    });
+  }
+
+  document.addEventListener('astro:page-load', initHomeTagFilter);
+</script>

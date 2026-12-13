@@ -55,7 +55,7 @@
   --font-body: var(--font-serif);
 
   /* Layout metrics */
-  --max-width: 1020px;
+  --max-width: 1060px;
   --reading-width: 720px;
   --header-height: 64px;
   --radius-sm: 8px;

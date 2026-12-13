@@ -1,0 +1,138 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { PROFILE } from '../data/profile';
+import { formatChineseDate } from '../utils/posts';
+
+const entry = await getEntry('pages', 'welcome');
+if (!entry) {
+  throw new Error('Missing src/content/pages/welcome.md');
+}
+
+const { Content } = await render(entry);
+const pageTitle = entry.data.title || '欢迎';
+const eyebrow = entry.data.eyebrow || PROFILE.eyebrow;
+const subtitle = entry.data.subtitle;
+const description = entry.data.description || `${PROFILE.displayName} 的个人介绍与坐标。`;
+const updatedDate = entry.data.updatedDate;
+---
+
+<BaseLayout title={pageTitle} description={description}>
+  <section class="welcome-hero">
+    <div class="container container--wide welcome-hero-inner">
+      <div class="welcome-hero-copy">
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h1 class="hero-title">{pageTitle}</h1>
+        {subtitle && <p class="hero-subtitle">{subtitle}</p>}
+      </div>
+
+      <div class="welcome-hero-actions">
+        <a href="/" class="btn btn-secondary">← 看文章</a>
+        <a
+          href={SITE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="welcome-main">
+    <div class="container container--wide">
+      <div class="welcome-layout">
+        <div class="welcome-primary">
+          <div class="prose">
+            <Content />
+          </div>
+
+          {
+            PROFILE.projects.length > 0 && (
+              <section class="welcome-section" aria-labelledby="welcome-projects-heading">
+                <h2 class="welcome-section-title" id="welcome-projects-heading">
+                  在做的项目
+                </h2>
+                <div class="project-grid">
+                  {PROFILE.projects.map((project) => (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="project-card"
+                    >
+                      <div class="project-card-head">
+                        <span class="project-card-name">{project.name} ↗</span>
+                        <span class="project-card-tag">{project.tag}</span>
+                      </div>
+                      <p class="project-card-summary">{project.summary}</p>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          <div class="welcome-footer-row">
+            <a href="/" class="welcome-back-link">← 回到首页看文章</a>
+            {
+              updatedDate && (
+                <span>
+                  更新于{' '}
+                  <time datetime={updatedDate.toISOString()}>
+                    {formatChineseDate(updatedDate)}
+                  </time>
+                </span>
+              )
+            }
+          </div>
+        </div>
+
+        <aside class="welcome-aside" aria-label="个人信息与外部坐标">
+          {
+            PROFILE.facts.length > 0 && (
+              <div class="aside-card">
+                <h2 class="aside-card-title">基本档案</h2>
+                <dl class="fact-list">
+                  {PROFILE.facts.map((fact) => (
+                    <div class="fact-row">
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )
+          }
+
+          {
+            PROFILE.links.length > 0 && (
+              <div class="aside-card">
+                <h2 class="aside-card-title">外部坐标</h2>
+                <div class="coord-list">
+                  {PROFILE.links.map((link) => (
+                    <a
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                      data-astro-reload={link.reload ? '' : undefined}
+                      class="coord-link"
+                    >
+                      <span class="coord-label">
+                        {link.label}
+                        {link.external ? ' ↗' : ''}
+                      </span>
+                      {link.note && <span class="coord-note">{link.note}</span>}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
