@@ -1,7 +1,7 @@
 ---
 title: "千万别买《妹妹、他人、妄想症》，除非你脑子本来就有点毛病"
-subtitle: "全剧透劝退：亲手把同学点死、电梯里尬聊天气、以及为什么笔者还是觉得全死结局最过瘾"
-description: "对 HazeDenki《妹妹、他人、妄想症》（Sister Other Paranoia）的逆向劝退体全剧透游评：从主菜单血人、手点对话 gank 同学的杀人诛心，聊到无配音全屏字墙、耳机里的《Sahana's Theme》以及环游世界与全死结局。"
+subtitle: "全剧透劝退：从主菜单那个浑身是血的男的，聊到为什么正常体面人千万别碰这玩意儿"
+description: "对 HazeDenki《妹妹、他人、妄想症》（Sister Other Paranoia）的逆向劝退体全剧透游评：含全流程与多结局重度剧透，从主菜单与手点对话的交互恶趣味，聊到无配音全屏字墙与耳机里的电波轰炸。"
 pubDate: 2026-12-14T01:53:00+08:00
 tags:
   - 游评
@@ -11,7 +11,7 @@ draft: false
 pinned: false
 ---
 
-> **提前打个[预防针](https://baike.baidu.com/item/疫苗)**：下文连开局、全死结局带环游世界真结局全剧透，而且嘴挺脏。平时作息比[新闻联播](https://baike.baidu.com/item/新闻联播)还规律、进 [Steam](https://zh.wikipedia.org/wiki/Steam) 只想花 `$9.99` 找个纸片人甜甜谈恋爱的体面人，看到这儿直接点右上角叉号，别往自己[心脏](https://baike.baidu.com/item/心脏)上捅刀子。
+> **提前打个[预防针](https://baike.baidu.com/item/疫苗)**：下文含本作从开局到多结局的全流程重度剧透，而且嘴挺脏。平时作息比[新闻联播](https://baike.baidu.com/item/新闻联播)还规律、进 [Steam](https://zh.wikipedia.org/wiki/Steam) 只想花 `$9.99` 找个纸片人甜甜谈恋爱的体面人，看到这儿直接点右上角叉号，别往自己[心脏](https://baike.baidu.com/item/心脏)上捅刀子。
 
 本来那天晚上笔者压根没打算碰什么视觉小说。硬盘里躺着好几个动辄一百多 [GB](https://baike.baidu.com/item/吉字节)、光[着色器](https://baike.baidu.com/item/着色器)预编译就要磨蹭十分钟的大作，想想启动就嫌累，随手在商店里刷到这个 `HazeDenki` 2026 年 8 月刚出的小体量玩意儿，图它下载快顺手就点了安装。
 
@@ -45,7 +45,7 @@ Ohisashiburi 的画和 `Aiobahn +81` 的配乐搭在一起，基本属于合谋�
 
 一冷一热反复[淬火](https://baike.baidu.com/item/淬火)，把一个 `$9.99` 还没配音的小体量文字游戏弄得像非法脑控实验。现在 Steam 首页满地都是[罐头](https://baike.baidu.com/item/罐头)厂批量注水的二次元 AVG，掐着[秒表](https://baike.baidu.com/item/秒表)每十分钟往你嘴里塞一颗[代糖](https://baike.baidu.com/item/代糖)，生怕主角多说一句刺耳的话就被衣食父母差评轰炸；nyalra 拿着[《主播女孩重度依赖》](https://zh.moegirl.org.cn/主播女孩重度依赖)赚出来的招牌，拉新工作室做下一部居然还是这套“爱玩玩、受不了赶紧退款”的拧巴脾气，把一部神经质[私小说](https://baike.baidu.com/item/私小说)连同[防腐剂](https://baike.baidu.com/item/防腐剂)都没加的阴暗情绪直接倒进游戏引擎里，简直是在公然羞辱所有背诵[用户画像](https://baike.baidu.com/item/用户画像)的商业游戏策划。这种不把顾客当上帝的臭毛病，必须拉黑。
 
-## 真结局挺缺德的，不过还是全死结局比较过瘾
+## 结局那记回马枪够缺德，不过还是坏结局更过瘾
 
 一周目往坏结局一路狂飙的时候，这游戏的疯劲儿才算彻底拉满。莲也那套[萨特](https://baike.baidu.com/item/让-保罗·萨特)魔改版被害妄想彻底刹不住车，像失控的[切尔诺贝利](https://baike.baidu.com/item/切尔诺贝利核事故)一样把身边能毁的关系全烧得干干净净，连原本唯一躲风避雨的妹妹沙华都逃不过他的猜忌和窥探，屋里死寂得像掉进[真空](https://baike.baidu.com/item/真空)，憋屈程度飙到[阿伏伽德罗常数](https://baike.baidu.com/item/阿伏伽德罗常数)倍，一路彻底烂穿到底。
 
