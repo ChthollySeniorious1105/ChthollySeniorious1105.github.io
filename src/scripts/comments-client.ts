@@ -646,6 +646,17 @@ export function initCommentsSection() {
         </div>
       `;
     } else {
+      const SYS_SHORT_LABELS: Record<number, string> = {
+        0: '😀 表情',
+        1: '👋 人物',
+        3: '🐾 动物',
+        4: '🍔 食物',
+        5: '🌍 旅行',
+        6: '⚽ 活动',
+        7: '💡 物品',
+        8: '✨ 符号',
+        9: '🚩 旗帜',
+      };
       const groups = loadedCatalog.system;
       const activeGroup = groups.find((g) => g.id === popoverSysGroup) ?? groups[0];
       popoverSysGroup = activeGroup.id;
@@ -655,7 +666,7 @@ export function initCommentsSection() {
           ${groups
             .map(
               (g) =>
-                `<button type="button" class="emoji-sub-pill ${g.id === activeGroup.id ? 'is-active' : ''}" data-sys-group="${g.id}">${escapeHtml(g.name)}</button>`
+                `<button type="button" class="emoji-sub-pill ${g.id === activeGroup.id ? 'is-active' : ''}" data-sys-group="${g.id}" title="${escapeHtml(g.name)}">${escapeHtml(SYS_SHORT_LABELS[g.id] || g.name)}</button>`
             )
             .join('')}
         </div>

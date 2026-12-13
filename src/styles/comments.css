@@ -626,28 +626,31 @@ html[data-theme='dark'] .composer-status.is-error {
 .emoji-sub-bar {
   flex-shrink: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
-  overflow-x: auto;
   padding: 7px 10px;
   border-bottom: 1px solid var(--border);
-  scrollbar-width: none;
-}
-
-.emoji-sub-bar::-webkit-scrollbar {
-  display: none;
 }
 
 .emoji-sub-pill {
-  flex-shrink: 0;
-  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
   border-radius: var(--radius-pill);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   line-height: 1.3;
   white-space: nowrap;
   color: var(--text-muted);
   background: var(--bg-subtle);
   border: 1px solid transparent;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.emoji-sub-pill:hover {
+  color: var(--text);
+  border-color: var(--border);
 }
 
 .emoji-sub-pill.is-active {
