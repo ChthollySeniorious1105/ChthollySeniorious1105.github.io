@@ -55,19 +55,19 @@ export const PROFILE: SiteProfile = {
     {
       name: 'Ouranix',
       href: 'https://github.com/ChthollySeniorious1105/ouranix',
-      tag: 'Rust · 体素引擎',
+      tag: 'Rust · AGPL-3.0',
       summary: '本地 Rust 体素引擎与 51 工具 MCP 工作台，给 AI 造方块焊死物理审计、双盲验收与安全回写。',
     },
     {
       name: 'Aurora',
       href: 'https://github.com/ChthollySeniorious1105/Aurora',
-      tag: 'Dart · 联机平台',
+      tag: 'Dart · Apache-2.0',
       summary: '自托管免安装纯网页多人小游戏平台，单端口承载 Flutter Web 大厅、端到端加密联机与 425 款麻将/牌类/棋类/桌游/派对游戏。',
     },
     {
       name: 'MCVoxelAI',
       href: 'https://github.com/ChthollySeniorious1105/MCVoxelAI',
-      tag: 'Python · 体素扩散',
+      tag: 'Python · MIT',
       summary: '单卡 32 GB 四代 3D 体素扩散炼丹遗书，以及纯 CPU 0 显存神经符号编译器 ArchDSL 归档。',
     },
   ],
