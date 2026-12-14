@@ -305,6 +305,7 @@ export function initCommentsSection() {
   let statusText = '';
   let statusIsError = false;
   let isSubmitting = false;
+  let isLockUpdating = false;
 
   // Emoji popover state
   let popoverOpen = false;
@@ -402,8 +403,8 @@ export function initCommentsSection() {
     const draftText = existingTextarea ? existingTextarea.value : '';
 
     const lockControlHtml =
-      currentUser && isModerator(currentUser.login) && currentIssue
-        ? `<button type="button" class="btn btn-secondary btn-sm" id="gh-lock-toggle-btn" title="版主控制：锁定或解除本文评论">${currentIssue.locked ? '解除锁定' : '锁定评论'}</button>`
+      currentUser && isModerator(currentUser.login) && !isLoading && !loadError
+        ? `<button type="button" class="btn btn-secondary btn-sm" id="gh-lock-toggle-btn" title="版主控制：锁定或解除本文评论" ${isLockUpdating ? 'disabled' : ''}>${currentIssue?.locked ? '解除锁定' : '锁定评论'}</button>`
         : '';
 
     const authHtml = currentUser
@@ -1160,29 +1161,38 @@ export function initCommentsSection() {
   }
 
   async function toggleIssueLock() {
-    if (!token || !currentUser || !isModerator(currentUser.login) || !currentIssue) return;
-    const wasLocked = Boolean(currentIssue.locked);
+    if (!token || !currentUser || !isModerator(currentUser.login) || isLoading || loadError || isLockUpdating) {
+      return;
+    }
+    const wasLocked = Boolean(currentIssue?.locked);
+    if (wasLocked && !currentIssue) return;
+
+    isLockUpdating = true;
     try {
       statusText = wasLocked ? '正在解除评论锁定…' : '正在锁定评论区…';
       statusIsError = false;
       render();
+
+      const targetIssue = wasLocked ? currentIssue! : await ensureIssueExists();
       if (wasLocked) {
-        await ghFetch<void>(`/repos/${owner}/${repo}/issues/${currentIssue.number}/lock`, token, {
+        await ghFetch<void>(`/repos/${owner}/${repo}/issues/${targetIssue.number}/lock`, token, {
           method: 'DELETE',
         });
       } else {
-        await ghFetch<void>(`/repos/${owner}/${repo}/issues/${currentIssue.number}/lock`, token, {
+        await ghFetch<void>(`/repos/${owner}/${repo}/issues/${targetIssue.number}/lock`, token, {
           method: 'PUT',
           body: JSON.stringify({ lock_reason: 'spam' }),
         });
       }
-      currentIssue.locked = !wasLocked;
+      targetIssue.locked = !wasLocked;
+      currentIssue = targetIssue;
       statusText = currentIssue.locked ? '已锁定本文评论区' : '已解除评论区锁定';
       statusIsError = false;
-      render();
     } catch (err) {
       statusText = err instanceof Error ? `操作失败：${err.message}` : '锁定操作失败';
       statusIsError = true;
+    } finally {
+      isLockUpdating = false;
       render();
     }
   }
