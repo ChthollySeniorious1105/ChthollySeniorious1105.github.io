@@ -1,0 +1,30 @@
+name: Blog Comment Email Notification
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "可选：测试邮件备注"
+        required: false
+        default: "手动测试评论邮件通知"
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Send comment notification via Resend
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+          NOTIFY_FROM: ${{ secrets.NOTIFY_FROM }}
+          SITE_URL: "https://bestchtholly.com"
+          MODERATOR_LOGIN: "ChthollySeniorious1105"
+        run: python3 scripts/notify-comment.py
