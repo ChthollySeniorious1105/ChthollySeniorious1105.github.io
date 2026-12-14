@@ -19,7 +19,7 @@ pinned: false
 
 <figure>
   <img src="/images/sister-other-paranoia/opening-epigraph.webp" alt="《妹妹、他人、妄想症》开篇引用陀思妥耶夫斯基《地下室手记》" width="2560" height="1440" loading="lazy" decoding="async" />
-  <figcaption>一进游戏先给你甩一段《地下室手记》开篇定调，连装都不打算装一下。</figcaption>
+  <figcaption>《地下室手记》开篇</figcaption>
 </figure>
 
 点进正片更离谱。别的校园开局好歹摇两声上课铃、给你水半小时[面包](https://baike.baidu.com/item/面包)叼嘴里转角撞同学的铺垫，这位名叫莲也的闭门轻小说作家压根懒得跟你客套，开局没聊几句直接就把同学给 [gank](https://baike.baidu.com/item/Gank) 了。
