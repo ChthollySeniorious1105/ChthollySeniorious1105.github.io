@@ -45,12 +45,13 @@ MAX_BODY_CHARS = 8000
 def parse_recipients(raw: str) -> list[str]:
     seen: set[str] = set()
     recipients: list[str] = []
-    for part in re.split(r"[,;\r\n]+", raw or ""):
+    cleaned = (raw or "").replace("\ufeff", "").replace("\u200b", "")
+    for part in re.split(r"[,;\r\n]+", cleaned):
         addr = part.strip()
         if not addr:
             continue
-        if "@" not in addr or "." not in addr.split("@", 1)[-1]:
-            raise ValueError("NOTIFY_TO contains a malformed email entry")
+        if not addr.isascii() or "@" not in addr or "." not in addr.split("@", 1)[-1]:
+            raise ValueError("NOTIFY_TO contains a malformed or non-ASCII email entry")
         key = addr.lower()
         if key not in seen:
             seen.add(key)
