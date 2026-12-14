@@ -17,6 +17,11 @@ pinned: false
 
 结果双击打开第一秒，主菜单啪一下糊过来个浑身是血的男的和旁边一尘不染的女孩，[血红蛋白](https://baike.baidu.com/item/血红蛋白)糊得快漫出边框。笔者手指头悬在鼠标左键上愣了两秒，还以为刚才在库里手滑点错了什么没打码的猎奇小作坊，抬头又确认了一遍标题确实叫《妹妹、他人、妄想症》。
 
+<figure>
+  <img src="/images/sister-other-paranoia/opening-epigraph.webp" alt="《妹妹、他人、妄想症》开篇引用陀思妥耶夫斯基《地下室手记》" width="2560" height="1440" loading="lazy" decoding="async" />
+  <figcaption>一进游戏先给你甩一段《地下室手记》开篇定调，连装都不打算装一下。</figcaption>
+</figure>
+
 点进正片更离谱。别的校园开局好歹摇两声上课铃、给你水半小时[面包](https://baike.baidu.com/item/面包)叼嘴里转角撞同学的铺垫，这位名叫莲也的闭门轻小说作家压根懒得跟你客套，开局没聊几句直接就把同学给 [gank](https://baike.baidu.com/item/Gank) 了。
 
 而且这游戏的缺德之处在于，它还不给你播段过场动画了事：想 gank 一个人，那几条往对方心窝子里捅的毒舌对话**全得你自己拿鼠标左键一条一条亲手点出来**。点一下，戳破对方装出来的体面；再点一下，踩烂人家藏最深的那块自卑；最后一下直接把人逼进死胡同。真是他妈的[杀人诛心](https://baike.baidu.com/item/杀人诛心)。鼠标明明捏在自己手里，每点一下都像自己在替莲也递[手术刀](https://baike.baidu.com/item/手术刀)，这种强迫玩家亲自参与行刑的交互恶趣味，放正常恋爱游戏里早被家长举报下架八百回了。哦对了，某个优秀的[百合](https://baike.baidu.com/item/百合)作品好像也是这样设计的。
@@ -49,6 +54,11 @@ Ohisashiburi 的画和 `Aiobahn +81` 的配乐搭在一起，基本属于合谋�
 
 一周目往坏结局一路狂飙的时候，这游戏的疯劲儿才算彻底拉满。莲也那套[萨特](https://baike.baidu.com/item/让-保罗·萨特)魔改版被害妄想彻底刹不住车，像失控的[切尔诺贝利](https://baike.baidu.com/item/切尔诺贝利核事故)一样把身边能毁的关系全烧得干干净净，连原本唯一躲风避雨的妹妹沙华都逃不过他的猜忌和窥探，屋里死寂得像掉进[真空](https://baike.baidu.com/item/真空)，憋屈程度飙到[阿伏伽德罗常数](https://baike.baidu.com/item/阿伏伽德罗常数)倍，一路彻底烂穿到底。
 
+<figure>
+  <img src="/images/sister-other-paranoia/peek-or-trust-sahana.webp" alt="满屏“窥探沙华的思绪”选项与中央“相信我最爱的妹妹”" width="1920" height="1080" loading="lazy" decoding="async" />
+  <figcaption>满屏乱飘的“窥探沙华的思绪”，中间只给你留了一块孤零零的“相信我最爱的妹妹”。</figcaption>
+</figure>
+
 结果打进那个“环游世界”真结局的时候，笔者盯着屏幕直接笑出声了。
 
 被周围人的恶意折磨了整整一部游戏的莲也，突然决定不再烂在发[霉](https://baike.baidu.com/item/霉菌)的屋子里，收拾箱子办完[签证](https://baike.baidu.com/item/签证)，直接带着沙华出国满世界乱逛，甚至跑去异国看大片[向日葵](https://baike.baidu.com/item/向日葵)。听起来像极了作者写到后面自己编不圆随手甩出来的[机械降神](https://zh.wikipedia.org/wiki/机械降神)，但最离谱、也最让人拍大腿的笑点在于，他那套半辈子治不好的读心诅咒，既没靠[心理医生](https://baike.baidu.com/item/心理医生)开导，也没靠什么人间大爱感化，纯粹是因为人到了语言不通的外国大街上，压根听不懂旁边路人嘴里嘟囔的鸟语，专攻熟人社会微妙恶意的超能力当场因为[语言屏障](https://zh.wikipedia.org/wiki/语言障碍)物理哑火了。
@@ -56,6 +66,11 @@ Ohisashiburi 的画和 `Aiobahn +81` 的配乐搭在一起，基本属于合谋�
 物理断网治百病。
 
 刚看到这转折笔者差点骂一句这什么狗屎[漂移](https://baike.baidu.com/item/漂移)收尾，硬要拿严肃文学的卷尺去量，绝对能喷它逃避现实、转得太草率。可笑完五秒钟，手还放在键盘上，胸口那块从开局第一分钟就一直被[电波](https://baike.baidu.com/item/电磁波)和黑字死死压着的石头居然真的松了一点。前面几个小时把心理底线死死摁在[马里亚纳海沟](https://baike.baidu.com/item/马里亚纳海沟)里反复摩擦，临到头冷不丁塞进来这么一小块连包装纸都没拆利索的粗糙甜头，后劲比那些从头哭到尾的工业催泪弹毒多了。莲也没有突然变成热爱公司团建的阳光男大，世界照样随机、破烂、动不动让人想把[路由器](https://baike.baidu.com/item/路由器)砸了，他不过是找了个听不懂人话的角落，抓着身边唯一那点温度先把日子凑合着往下过。把这么阴险一记[回马枪](https://baike.baidu.com/item/回马枪)藏在一整桶黑泥最底下，真是缺了大德。
+
+<figure>
+  <img src="/images/sister-other-paranoia/seaside-smile.webp" alt="海边微笑的妹妹沙华" width="2560" height="1440" loading="lazy" decoding="async" />
+  <figcaption>熬完一整桶黑泥之后甩出来的一张海边笑脸，杀伤力比工业催泪弹大十倍。</figcaption>
+</figure>
 
 不过说句欠揍的真心话：真结局那点反差温柔确实挺戳人，但真要按打完那一下的爽感排座次，还是全死结局比较过瘾。
 

@@ -493,12 +493,32 @@ html[data-theme='dark'] .prose .astro-code span {
   background: var(--bg-surface-warm);
 }
 
-/* Images */
+/* Images & Figures */
 .prose img {
   margin: 1.8em auto;
+  height: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
+}
+
+.prose figure {
+  margin: 2em 0;
+}
+
+.prose figure img {
+  margin: 0 auto;
+  width: 100%;
+  height: auto;
+}
+
+.prose figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 /* Footnotes */

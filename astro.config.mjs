@@ -3,6 +3,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { rehypeExternalLinks } from './src/plugins/rehype-external-links.mjs';
+import { rehypeLazyImages } from './src/plugins/rehype-lazy-images.mjs';
 
 export default defineConfig({
   site: 'https://bestchtholly.com',
@@ -32,6 +33,7 @@ export default defineConfig({
         },
       ],
       rehypeExternalLinks,
+      rehypeLazyImages,
     ],
     shikiConfig: {
       themes: {
