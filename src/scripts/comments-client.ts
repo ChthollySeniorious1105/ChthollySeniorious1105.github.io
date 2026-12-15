@@ -854,12 +854,12 @@ export function initCommentsSection() {
       sessionStorage.setItem(OAUTH_STATE_KEY, state);
       sessionStorage.setItem(OAUTH_RETURN_KEY, window.location.pathname + window.location.search);
     } catch {}
-    // Must match registered Callback URL (origin root) exactly
+    // Must match registered GitHub App Callback URL (origin root) exactly;
+    // GitHub Apps enforce fine-grained permissions on the app itself (no legacy OAuth scopes).
     const redirectUri = window.location.origin;
     const url = new URL('https://github.com/login/oauth/authorize');
     url.searchParams.set('client_id', oauthClientId);
     url.searchParams.set('redirect_uri', redirectUri);
-    url.searchParams.set('scope', 'public_repo');
     url.searchParams.set('state', state);
     window.location.href = url.toString();
   }

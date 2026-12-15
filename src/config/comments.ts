@@ -8,6 +8,6 @@ export const COMMENTS_CONFIG = {
    * 代理源码与 2 分钟免费部署教程见仓库根目录 oauth-proxy/README.md。
    * 留空时页面内仍支持直接用 GitHub Token 登录写评论、贴表情与版主删评。
    */
-  oauthClientId: 'Ov23liovJyfSH2ow3Y3K',
+  oauthClientId: 'Iv23lidIJYhLJTjN94sm',
   oauthProxyUrl: 'https://chtholly-blog-oauth.chtholly1105.workers.dev',
 } as const;
