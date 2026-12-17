@@ -282,14 +282,15 @@ svg {
 }
 
 .brand-mark {
-  width: 24px;
-  height: 24px;
-  color: var(--accent);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .brand:hover .brand-mark {
-  transform: rotate(10deg) scale(1.06);
+  transform: translateY(-1px) scale(1.08);
 }
 
 .brand-sub {

@@ -13,15 +13,15 @@ function isActive(href: string): boolean {
 <header class="site-header" transition:name="site-header" transition:animate="none">
   <div class="container header-inner">
     <a class="brand" href="/" data-astro-prefetch="load" aria-label={SITE.title}>
-      <svg
+      <img
         class="brand-mark"
-        viewBox="0 0 24 24"
-        fill="currentColor"
+        src="/images/avatar.webp"
+        alt=""
+        width="28"
+        height="28"
+        decoding="async"
         aria-hidden="true"
-      >
-        <path d="M10.8 2.4c.7 5.2 2.4 7 7.6 7.8-5.2.8-6.9 2.6-7.6 7.8-.7-5.2-2.4-7-7.6-7.8 5.2-.8 6.9-2.6 7.6-7.8z"></path>
-        <path d="M18.4 14.5c.3 1.9 1 2.6 2.9 2.9-1.9.3-2.6 1-2.9 2.9-.3-1.9-1-2.6-2.9-2.9 1.9-.3 2.6-1 2.9-2.9z" opacity="0.82"></path>
-      </svg>
+      />
       <span>{SITE.title}</span>
     </a>
 

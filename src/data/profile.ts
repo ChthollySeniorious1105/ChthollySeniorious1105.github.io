@@ -39,7 +39,7 @@ export interface SiteProfile {
 export const PROFILE: SiteProfile = {
   displayName: '珂朵莉',
   handle: '@ChthollySeniorious1105',
-  avatar: '',
+  avatar: '/images/avatar.webp',
   eyebrow: '欢迎',
   tagline:
     '单卡 32 GB 炼丹撞墙后，靠近二十万行 Rust 在自家阳台搭发射台的倒霉碳基生物。昼伏夜出，这里存点随笔、毒电波游评和工程翻车录。',

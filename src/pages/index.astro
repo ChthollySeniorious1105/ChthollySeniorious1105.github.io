@@ -22,8 +22,9 @@ const totalWords = posts.reduce((sum, post) => sum + post.wordCount, 0);
                     src={PROFILE.avatar}
                     alt={PROFILE.displayName}
                     class="rail-avatar"
-                    width="48"
-                    height="48"
+                    width="56"
+                    height="56"
+                    decoding="async"
                   />
                 ) : (
                   <span class="rail-monogram" aria-hidden="true">
